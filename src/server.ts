@@ -40,7 +40,7 @@ export function createApp(db: Db, api: Api, log: (line: string) => void = consol
     if (img) {
       try {
         const bytes = await api.getImage(img[1]!);
-        res.writeHead(200, { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" });
+        res.writeHead(200, { "content-type": "image/jpeg" });
         return res.end(bytes);
       } catch (error) {
         log(`image ${img[1]} unavailable: ${error}`);
