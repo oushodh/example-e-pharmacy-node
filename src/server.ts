@@ -40,7 +40,8 @@ export function createApp(db: Db, api: Api, log: (line: string) => void = consol
     if (img) {
       try {
         const bytes = await api.getImage(img[1]!);
-        res.writeHead(200, { "content-type": "image/jpeg" });
+        const type = img[1]!.endsWith(".png") ? "image/png" : img[1]!.endsWith(".webp") ? "image/webp" : "image/jpeg";
+        res.writeHead(200, { "content-type": type });
         return res.end(bytes);
       } catch (error) {
         log(`image ${img[1]} unavailable: ${error}`);
