@@ -45,6 +45,10 @@ test("a product page shows live details and prices with their source, leaves nul
   assert.doesNotMatch(text, /Manufacturer|Pack size/);
   assert.match(text, /src="\/images\/abc\.jpg"/);
   assert.equal((await fetch(`${base}/images/abc.jpg`)).status, 200);
+  assert.equal((await fetch(`${base}/images/abc.webp`)).headers.get("content-type"), "image/webp");
+
+  detail = { ...detail, manufacturer: { id: 1, name: "Beximco" } };
+  assert.match(await (await fetch(`${base}/products/napa-500`)).text(), /<dt>Manufacturer<\/dt><dd>Beximco<\/dd>/);
 });
 
 test("on an API error the page shows our own fields and says details are unavailable", async () => {

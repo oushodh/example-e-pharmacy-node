@@ -14,7 +14,8 @@ production software.
 - **Read details live.** `GET /products/:sku` calls Get a medicine by `uuid` on every request.
 - **No bulk collection.** The list page reads your own table. The medicine list is never paged through.
 - **Errors.** If the API fails or times out, the page shows your own fields and says details are unavailable. The
-  SDK retries `429` (waiting for `Retry-After`), `5xx` and network errors itself.
+  SDK retries `429 rate_limited` (waiting for `Retry-After`), `5xx` and network errors itself. A used-up daily or
+  monthly limit is not retried.
 - **Null means left out.** A field that is `null` is not shown. It is never shown as 0.
 - **Escaped output.** Every value is escaped before it goes into HTML.
 

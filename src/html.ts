@@ -50,7 +50,7 @@ export function productPage(p: Product, m: MedicineDetail | null, imageSrc: stri
   const prices = priceLines(m);
   const details =
     `<dl>${dt("Generic", m.generic_name)}${dt("Strength", m.strength)}${dt("Dosage form", m.dosage_form)}` +
-    `${dt("Manufacturer", m.manufacturer)}${dt("Pack size", [m.size, m.unit].filter(Boolean).join(" "))}</dl>` +
+    `${dt("Manufacturer", m.manufacturer?.name)}${dt("Pack size", [m.size, m.unit].filter(Boolean).join(" "))}</dl>` +
     (prices.length ? `<h2>Listed prices</h2><ul>${prices.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "");
   const img = imageSrc ? `<p><img src="${esc(imageSrc)}" alt="${esc(m.product_name)}"></p>` : "";
 
