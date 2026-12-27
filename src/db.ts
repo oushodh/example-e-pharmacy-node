@@ -27,7 +27,6 @@ export function openDb(path: string): Db {
   return db;
 }
 
-// uuids are from the migration example's expected output (data/stock-list-matched.example.csv there).
 const SEED: [string, string, string, number, number, number][] = [
   ["napa-500", "Napa 500 mg, strip", "01a1ba6f-f4d6-7143-ac84-9376f520eef8", 12, 80, 0],
   ["seclo-20", "Seclo 20 mg, strip", "01a1ba6f-f71d-74e9-9b5d-7078fe508a55", 70, 25, 0],
@@ -41,3 +40,20 @@ export function seed(db: Db): void {
   const insert = db.prepare("INSERT INTO products (sku, label, oushodh_uuid, price, stock, needs_prescription) VALUES (?, ?, ?, ?, ?, ?)");
   for (const row of SEED) insert.run(...row);
 }
+
+export const listProducts = (db: Db) => db.prepare("SELECT * FROM products ORDER BY label").all() as unknown as Product[];
+
+export const findProduct = (db: Db, sku: string) =>
+  db.prepare("SELECT * FROM products WHERE sku = ?").get(sku) as unknown as Product | undefined;
+
+/** False when the SKU is taken. */
+export const addProduct = (db: Db, p: Product) =>
+  db
+    .prepare(
+      "INSERT INTO products (sku, label, oushodh_uuid, price, stock, needs_prescription) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (sku) DO NOTHING",
+    )
+    .run(p.sku, p.label, p.oushodh_uuid, p.price, p.stock, p.needs_prescription).changes === 1;
+
+export const saveUuid = (db: Db, sku: string, uuid: string) => {
+  db.prepare("UPDATE products SET oushodh_uuid = ? WHERE sku = ?").run(uuid, sku);
+};
